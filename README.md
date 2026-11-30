@@ -29,20 +29,3 @@ The visual scenes use local image assets in `public/images`, so the experience d
 
 The interface includes subtle synthesized click sounds for buttons, links, and navigation controls. The lost-room experience also includes an original haunted ambient soundscape (low bowed drones, soft wind, and a distant bell overtone). Browsers require a user gesture before audio can play, so use the sound toggle in the experience to start or stop the ambience. Audio is generated locally with the Web Audio API; no external audio files or services are required.
 
-
-## Global haunted ambience (v8 audio fix)
-
-The ambience engine now lives in the root layout, so it stays mounted while navigating
-between the homepage, rotunda, rooms, archive, about and contact pages. The first
-user interaction starts the low haunted-house drone and airy wind bed (browser autoplay
-rules prevent sound before a gesture). The fixed Sound ON/OFF control is available on
-every page. The setting is remembered in local storage. Small click sounds remain enabled
-for interactive controls.
-
-
-## Haunted ambience update (v9)
-The root-level audio control runs one continuous synthesized soundscape across routes.
-The first click/tap anywhere in the page unlocks the browser audio context and starts the
-ambience unless the visitor has explicitly muted it. The ambience combines low drones,
-filtered corridor wind and a faint metallic overtone. The sound toggle can always mute or
-restore it. Interactive controls also produce short, restrained click tones.
