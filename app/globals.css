@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--gold:#d9b477;--cream:#f7ecd7;--ink:#09111a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070c12;color:var(--cream)}button,input,textarea,select{font:inherit}button,a,input,textarea,select{ -webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #ffe0a2;outline-offset:4px}
+.rotunda-app{position:relative;isolation:isolate;min-height:100svh;height:100svh;overflow:hidden;background:#07101a;color:var(--cream);font-family:'DM Sans',sans-serif}
+.rotunda-bg{position:absolute;inset:0;z-index:-5;background:url('/images/rotunda-clean.png') center 47%/cover no-repeat;transform:scale(1.005)}
+.rotunda-vignette{position:absolute;inset:0;z-index:-4;background:linear-gradient(90deg,#030810ef 0%,#030810c9 26%,#03081055 46%,#0308101c 100%),linear-gradient(0deg,#02060ca8,transparent 23%,#02060c35)}
+.film-grain{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.top-controls{position:absolute;z-index:10;top:0;left:0;right:0;height:72px;padding:0 4.5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0d29b20;background:linear-gradient(180deg,#02070c8c,transparent)}
+.wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff0d2;font-size:11px;font-weight:700;letter-spacing:.2em}.wordmark b{font-size:25px;color:var(--gold)}.wordmark small{display:block;margin-top:4px;color:#d9b679;font-size:8px;letter-spacing:.3em}
+.control-set{display:flex;align-items:center;gap:10px}.control-set button,.language,.home-link{border:1px solid #d7b77a55;background:#080f18a8;color:#f6e1bd;padding:9px 13px;border-radius:22px;font-size:10px}.control-set button{cursor:pointer}.language{display:flex;gap:7px;align-items:center}.language select{border:0;background:transparent;color:#f5dfb8;outline:none}.language option{color:#111}.home-link{text-decoration:none}
+.hero-copy{position:absolute;z-index:4;left:5vw;top:21%;width:min(440px,32vw);text-shadow:0 3px 22px #000}
+.eyebrow{display:block;margin-bottom:16px;color:#e8bd78;font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.hero-copy h1,.scene-panel h2{margin:0;color:#fff0d4;font:500 clamp(43px,4.3vw,66px)/.91 'Cormorant Garamond',Georgia,serif;letter-spacing:-.035em}
+.hero-copy p,.scene-panel p{max-width:370px;margin:18px 0;color:#f0dfc3;font:20px/1.28 'Cormorant Garamond',Georgia,serif}
+.your-address,.address-card{display:flex;flex-direction:column;gap:7px;max-width:385px;margin:22px 0 18px;padding:12px 14px;border:1px solid #d9b47777;background:#080f18c9;box-shadow:0 8px 28px #0005}
+.your-address small,.address-card small{font-size:8px;color:#e5bd79;letter-spacing:.2em}.your-address strong,.address-card strong{font:500 18px 'Cormorant Garamond',serif;overflow-wrap:anywhere}.your-address button{align-self:flex-start;border:0;background:none;color:#e7c58f;padding:2px 0;font-size:8px;letter-spacing:.16em;cursor:pointer}
+.hero-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap}.gold-button{border:1px solid #f1d49b;background:linear-gradient(120deg,#f5d79e,#bf8849);color:#24170e;padding:13px 18px;font-weight:700;font-size:11px;cursor:pointer;box-shadow:0 6px 22px #0006;transition:transform .2s,filter .2s}.gold-button:hover{transform:translateY(-2px);filter:brightness(1.08)}.quiet-link{color:#f3d6a4;font-size:10px;text-decoration:none}
+.rotunda-wall{position:absolute;z-index:3;left:46%;right:9%;top:17%;bottom:12%;pointer-events:none}
+.wall-heading{position:absolute;top:-24px;left:0;color:#e5c18b;font-size:8px;letter-spacing:.2em;text-shadow:0 2px 9px #000}
+.wall-rooms{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);align-items:center;justify-items:center}
+.room-plaque{pointer-events:auto;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:min(100%,145px);min-height:48px;padding:8px 6px;border:1px solid #c89b5d88;border-radius:2px;background:linear-gradient(145deg,#0a1119df,#1a1712df);box-shadow:0 5px 18px #0008,inset 0 0 0 2px #a8783b22;color:#f6dfb8;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.room-plaque span{font:italic 15px 'Cormorant Garamond',serif;overflow-wrap:anywhere;text-align:center;max-width:100%}.room-plaque small{font-size:6px;letter-spacing:.13em;color:#d6b681;text-align:center}.room-plaque:hover,.room-plaque:focus-visible{background:#553a20ed;border-color:#f1cc88;transform:translateY(-3px)}
+.plaque-0{grid-column:1;grid-row:1}.plaque-1{grid-column:2;grid-row:1}.plaque-2{grid-column:3;grid-row:1}.plaque-3{grid-column:4;grid-row:1}
+.plaque-4{grid-column:1;grid-row:2}.plaque-5{grid-column:2;grid-row:2}.plaque-6{grid-column:3;grid-row:2}.plaque-7{grid-column:4;grid-row:2}
+.plaque-8{grid-column:1;grid-row:3}.plaque-9{grid-column:2;grid-row:3}.plaque-10{grid-column:3;grid-row:3}.plaque-11{grid-column:4;grid-row:3}
+.plaque-12{grid-column:2;grid-row:4}
+.own-plaque{grid-column:3/5;grid-row:4;width:min(100%,290px);min-height:58px;border-color:#f0c477;background:linear-gradient(145deg,#55351adf,#1a120deF);box-shadow:0 0 22px #e5ad5c44,inset 0 0 0 2px #d8a65a44}
+.own-plaque span{font-size:17px}.own-plaque small{color:#ffe0a6}
+.side-rail{position:absolute;z-index:6;right:2vw;top:31%;width:70px;display:flex;flex-direction:column;gap:3px;padding:7px;border:1px solid #d8b57944;background:#070d16d9;backdrop-filter:blur(8px)}
+.side-rail button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:62px;padding:7px 2px;border:0;border-bottom:1px solid #d8b57922;background:transparent;color:#f4d39d;font-size:20px;cursor:pointer}.side-rail button span{font:9px/1.2 'Cormorant Garamond',serif;text-align:center}.side-rail button:hover{color:#fff}
+.room-search{position:absolute;z-index:7;right:2vw;bottom:9%;width:190px}.room-search input{width:100%;padding:10px;border:1px solid #d7b77a66;background:#080f18e8;color:#f6e1bd;font-size:10px}.search-results{display:flex;flex-direction:column;background:#0a111a;border:1px solid #d7b77a55}.search-results button{display:flex;justify-content:space-between;gap:5px;padding:8px;border:0;border-bottom:1px solid #d7b77a22;background:transparent;color:#ffe4b8;font-size:10px;text-align:left;cursor:pointer}.search-results small,.no-results{color:#bba17a}.no-results{padding:10px;font-size:10px}
+.bottom-note{position:absolute;z-index:7;left:4vw;right:4vw;bottom:15px;display:flex;justify-content:space-between;color:#d8c39e;font-size:8px;letter-spacing:.15em;text-shadow:0 2px 8px #000}.bottom-note button{border:0;background:none;color:#e7c58f;font-size:8px;letter-spacing:.15em;cursor:pointer}
+.scene-panel{position:absolute;z-index:5;left:8vw;top:50%;transform:translateY(-50%);width:min(480px,39vw);padding:24px 0;text-shadow:0 2px 18px #000}.scene-panel h2{font-size:clamp(48px,4.6vw,70px)}.scene-panel p{max-width:420px}.address-card{max-width:430px}.address-card span{font:16px 'Cormorant Garamond',serif;color:#d9c7a9}
+.suggestion{margin:14px 0 20px;color:#e8c68f;font-size:12px}.suggestion a{color:#fff0d1}.text-button{display:block;margin-top:15px;border:0;background:none;color:#f0d3a3;text-decoration:underline;text-underline-offset:5px;font-size:11px;cursor:pointer}
+.room-photo{position:absolute;z-index:-3;inset:0;background:url('/images/room-key-study.png') center/cover no-repeat}.scene-room .rotunda-vignette{background:linear-gradient(90deg,#030914ed 0%,#030914d9 27%,#03091455 52%,#03091420 100%),linear-gradient(0deg,#0308119a,transparent 30%)}
+.room-panel{left:5vw;width:min(440px,33vw);top:49%}.room-panel h2{font-size:clamp(42px,4.1vw,62px)}.room-panel p{font-size:18px}.room-panel .address-card{margin:15px 0;padding:9px 12px}.object-prompt{margin:12px 0!important;color:#edc98d!important;font:italic 17px 'Cormorant Garamond',serif!important}
+.artifact-detail{display:flex;flex-direction:column;gap:7px;min-height:74px;max-width:390px;margin:12px 0;padding:11px 14px;border-left:2px solid var(--gold);background:#07121cce}.artifact-detail b{color:#f2c987;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.artifact-detail span{font:16px/1.3 'Cormorant Garamond',serif}
+.archive-cta{border:1px solid #d9b47788;background:#0a1119d9;color:#f2d5a3;padding:11px 14px;font-size:10px;cursor:pointer}
+.object-hotspots{position:absolute;z-index:4;left:39%;right:4%;top:13%;bottom:10%;pointer-events:none}
+.object-hotspot{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e3bd7c77;background:#080e17bf;backdrop-filter:blur(4px);color:#f6dfb8;cursor:pointer;box-shadow:0 4px 16px #0007;transition:background .2s,transform .2s}
+.object-hotspot span{font-size:17px;color:#e8c184}.object-hotspot small{font-size:8px;white-space:nowrap}.object-hotspot:hover,.object-hotspot.active{background:#66451edc;border-color:#f2d092;transform:translateY(-2px)}
+.hotspot-portrait{right:7%;top:21%}.hotspot-clock{right:27%;top:16%}.hotspot-globe{right:2%;top:59%}.hotspot-book{left:20%;top:52%}.hotspot-hourglass{left:32%;top:56%}.hotspot-ledger{left:15%;top:77%}.hotspot-key{left:46%;top:83%}
+.room-back{position:absolute;z-index:7;right:4vw;top:88%;border:1px solid #d9b47777;background:#07111bdc;color:#f2d5a3;padding:10px 14px;font-size:10px;cursor:pointer}
+.archive-panel{width:min(520px,44vw)}
+.modal-scrim{position:absolute;z-index:20;inset:0;display:grid;place-items:center;padding:20px;background:#02050bd9;backdrop-filter:blur(8px)}.guestbook-modal{position:relative;width:min(600px,94vw);max-height:88svh;overflow:auto;padding:30px;border:1px solid #d9b579;background:linear-gradient(145deg,#17202a,#080e16);box-shadow:0 20px 80px #000;color:#f6e5c8}.guestbook-modal h2{margin:0;font:500 42px 'Cormorant Garamond',serif}.guestbook-modal>p{font:18px 'Cormorant Garamond',serif}.modal-close{position:absolute;right:17px;top:13px;border:0;background:none;color:#f5d7a5;font-size:27px;cursor:pointer}.guestbook-modal input,.guestbook-modal textarea{display:block;width:100%;margin:10px 0;padding:12px;border:1px solid #d9b57966;background:#080f18;color:#fff0d5}.guestbook-modal textarea{min-height:85px;resize:vertical}.guest-notes{margin-top:18px}.guest-notes article{padding:12px 0;border-top:1px solid #d9b57944}.guest-notes article b{color:#e8c184}.guest-notes article small{float:right;color:#bda987}.guest-notes article p{margin:7px 0;font:17px 'Cormorant Garamond',serif}
+@media(max-width:1100px){.hero-copy{width:34vw}.rotunda-wall{left:43%;right:11%}.room-plaque{min-height:42px}.room-plaque span{font-size:12px}.side-rail{width:62px}.room-search{width:155px}}
+@media(max-width:700px){.rotunda-app{height:auto;min-height:100svh;overflow:auto;padding-bottom:62px}.rotunda-bg{position:fixed;background-position:57% center}.rotunda-vignette{position:fixed;background:linear-gradient(180deg,#020710c9,#03091485 42%,#030914e8)}.top-controls{position:relative;height:65px;padding:0 4vw}.wordmark{font-size:9px}.control-set{gap:5px}.control-set button,.language,.home-link{padding:7px 8px;font-size:9px}.hero-copy{position:relative;left:auto;top:auto;width:auto;margin:52px 6vw 22px}.hero-copy h1{font-size:52px}.hero-copy p{font-size:18px}.your-address{max-width:none}.rotunda-wall{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:520px;margin:35px 5vw 20px;padding:18px 10px;background:#07111a55;border:1px solid #d7b77a44}.wall-heading{top:-20px}.wall-rooms{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}.room-plaque{min-height:48px}.plaque-0{grid-column:1;grid-row:1}.plaque-1{grid-column:2;grid-row:1}.plaque-2{grid-column:3;grid-row:1}.plaque-3{grid-column:1;grid-row:2}.plaque-4{grid-column:2;grid-row:2}.plaque-5{grid-column:3;grid-row:2}.plaque-6{grid-column:1;grid-row:3}.plaque-7{grid-column:2;grid-row:3}.plaque-8{grid-column:3;grid-row:3}.plaque-9{grid-column:1;grid-row:4}.plaque-10{grid-column:2;grid-row:4}.plaque-11{grid-column:3;grid-row:4}.plaque-12{grid-column:1;grid-row:5}.own-plaque{grid-column:2/4;grid-row:5;width:100%}.side-rail{position:relative;top:auto;right:auto;width:auto;margin:0 5vw;display:grid;grid-template-columns:repeat(4,1fr)}.side-rail button{min-height:55px}.room-search{position:relative;right:auto;bottom:auto;width:auto;margin:15px 5vw}.bottom-note{position:relative;left:auto;right:auto;bottom:auto;margin:24px 5vw}.scene-panel{position:relative;left:auto;top:auto;transform:none;width:auto;margin:15vh 7vw 40px}.scene-panel h2{font-size:51px}.room-photo{position:fixed}.room-panel{width:auto;margin:10vh 6vw 260px}.object-hotspots{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:280px;margin:-220px 5vw 70px;display:grid;grid-template-columns:repeat(2,1fr);gap:7px;align-content:end}.object-hotspot{position:relative;inset:auto;justify-content:flex-start}.room-back{position:fixed;right:5vw;bottom:15px;top:auto}.archive-panel{width:auto}.guestbook-modal{padding:23px 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.room-navigation{display:flex;gap:8px;margin:8px 0 12px}.room-navigation button{border:1px solid #d9b47766;background:#07111bd9;color:#ecd2a5;padding:9px 11px;font-size:9px;cursor:pointer}.room-navigation button:hover{background:#553a20}
+@media(max-width:700px){.room-navigation{margin:8px 0 12px}.room-navigation button{flex:1}}
+
+/* Quiet, object-anchored labels and concise room storytelling */
+.object-hotspot{padding:6px 8px;background:#080e17a8;border-color:#d7b77a55;box-shadow:0 3px 12px #0006}
+.object-hotspot small{font-size:7px;letter-spacing:.025em}
+.hotspot-book{transform:translate(-2%,-4%)}
+.hotspot-hourglass{transform:translate(-4%,-2%)}
+.hotspot-book:hover,.hotspot-book.active,.hotspot-hourglass:hover,.hotspot-hourglass.active{transform:translate(-4%,-5%)}
+.room-panel .eyebrow{margin-bottom:10px}
+.room-panel h2{font-size:clamp(42px,3.8vw,58px)}
+.room-panel>p:not(.object-prompt){margin:10px 0;font-size:16px}
+.room-panel .address-card{margin:11px 0;padding:8px 11px}
+.room-panel .object-prompt{margin:9px 0!important;font-size:14px!important}
+.artifact-detail{min-height:0;max-width:340px;margin:8px 0;padding:9px 11px;gap:4px}
+.artifact-detail span{font-size:14px;line-height:1.2}
+.key-unlock{align-self:flex-start;margin-top:5px;padding:7px 9px;border:1px solid #d9b47788;background:#d8b477;color:#20170e;font-size:9px;font-weight:700;cursor:pointer}
+.room-navigation{margin:6px 0 8px}
+.room-navigation button{padding:7px 9px}
+.archive-panel>p{max-width:340px}
+@media(max-width:700px){.hotspot-book,.hotspot-hourglass{transform:none}.room-panel .artifact-detail{max-width:none}.room-panel>p:not(.object-prompt){font-size:15px}}
+
+.sound-toggle{display:flex;align-items:center;gap:5px}.sound-toggle small{font-size:7px;letter-spacing:.12em;color:#d9b477}
+@media(max-width:700px){.sound-toggle small{display:none}}
+
+
+/* CINEMATIC SCENE PASS */
+.scene-rotunda .rotunda-bg{background-image:url('/images/rotunda-clean.png');background-position:center 48%;background-size:cover}
+.scene-corridor .rotunda-bg{background-image:url('/images/corridor.webp');background-position:center 54%;background-size:cover}
+.scene-archive .rotunda-bg{background-image:url('/images/rotunda-clean.png');background-position:center 68%;background-size:cover}
+.scene-corridor .rotunda-vignette{background:linear-gradient(90deg,#030812ed 0%,#030812c9 30%,#03081255 58%,#03081222 100%),linear-gradient(0deg,#02060ca8,transparent 30%)}
+.scene-room .rotunda-bg{background-image:url('/images/room-key-study.png');background-position:center center;background-size:cover}
+.scene-room .rotunda-vignette{background:linear-gradient(90deg,#020812e8 0%,#020812c9 28%,#02081225 55%,#02081212 100%),linear-gradient(0deg,#02060c9c,transparent 28%)}
+.scene-room .room-photo{display:none}
+
+/* The rotunda's plaques become small architectural doors, not flat URL cards. */
+.room-plaque{
+  width:min(100%,132px);min-height:88px;padding:35px 7px 8px;
+  border:2px solid #a9783e;border-radius:58px 58px 3px 3px;
+  background:
+    linear-gradient(90deg,#120d0b 0%,#4a2b19 12%,#1c120e 25%,#58341d 48%,#21140f 72%,#4a2a18 90%,#100b09 100%);
+  box-shadow:0 8px 20px #000b,inset 0 0 0 3px #d5a76533,inset 0 0 0 7px #100b09;
+  overflow:hidden;
+}
+.room-plaque::before{
+  content:"";position:absolute;left:13%;right:13%;top:9%;bottom:31%;
+  border:1px solid #d5aa6a99;border-radius:48px 48px 2px 2px;
+  background:linear-gradient(180deg,#0a1019c9,#17212a66 45%,#24170f88);
+  box-shadow:inset 0 0 18px #000b,0 0 10px #d4a25a22;
+}
+.room-plaque::after{
+  content:"";position:absolute;top:10%;left:25%;right:25%;height:2px;
+  background:#e9c17c66;box-shadow:0 0 14px #e8b96a55;
+}
+.room-plaque span,.room-plaque small{position:relative;z-index:1;text-shadow:0 2px 7px #000}
+.room-plaque span{font-size:14px}
+.room-plaque small{font-size:6px}
+.room-plaque:hover,.room-plaque:focus-visible{background:linear-gradient(90deg,#21130d,#76502b,#24150e);border-color:#f1ce8f;transform:translateY(-3px);box-shadow:0 10px 26px #000c,0 0 18px #d5a45c55,inset 0 0 0 3px #e8c17b55}
+.own-plaque{width:min(100%,260px);min-height:98px;padding-top:40px;border-color:#e6b968;background:linear-gradient(90deg,#1a100b,#70431f,#1b110c);box-shadow:0 0 28px #e6b96855,inset 0 0 0 3px #e6b96855}
+.own-plaque span{font-size:16px}
+.own-plaque small{color:#ffe0a6}
+
+/* Place labels over the real objects in the new study photograph. */
+.hotspot-clock{right:31%;top:12%}
+.hotspot-portrait{right:5%;top:13%}
+.hotspot-globe{left:37%;top:36%}
+.hotspot-book{left:17%;top:51%}
+.hotspot-hourglass{left:49%;top:49%}
+.hotspot-letter{left:64%;top:51%}
+.hotspot-key{left:62%;top:77%}
+.object-hotspot{padding:6px 8px;background:#080b10c9;border-color:#d9b47799}
+.object-hotspot.active{background:#70491feF;border-color:#ffe0a2;box-shadow:0 0 20px #e3b56c88}
+.key-unlock{font-size:10px;padding:9px 12px;letter-spacing:.02em}
+.artifact-detail{background:#07121ceF;border:1px solid #d9b47766;border-left:3px solid var(--gold);box-shadow:0 8px 26px #0007}
+
+/* Full-bleed house entrance and atmospheric supporting pages. */
+.house-home,.subpage-scene{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:#050a10;color:var(--cream);font-family:'DM Sans',sans-serif}
+.home-image,.subpage-image{position:absolute;z-index:-2;inset:0;background:center 54%/cover no-repeat}
+.home-image{background-image:url('/images/exterior.webp')}
+.subpage-image{background-image:url('/images/corridor.webp')}
+.home-shade,.subpage-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#030810eF 0%,#030810b9 37%,#03081022 75%),linear-gradient(0deg,#02060ca8,transparent 35%,#02060c66)}
+.home-header,.subpage-header{position:absolute;z-index:3;left:0;right:0;top:0;height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0d29b25;background:linear-gradient(180deg,#02070c99,transparent)}
+.home-small-link{color:#f3d5a0;text-decoration:none;font-size:9px;letter-spacing:.16em}
+.home-copy,.subpage-copy{position:absolute;left:8vw;top:50%;transform:translateY(-43%);width:min(600px,48vw);text-shadow:0 3px 24px #000}
+.home-copy h1,.subpage-copy h1{margin:0;color:#fff0d4;font:500 clamp(58px,6vw,92px)/.9 'Cormorant Garamond',Georgia,serif;letter-spacing:-.04em}
+.home-copy h1 em,.subpage-copy h1 em{color:#f0ca8c;font-weight:400}
+.home-copy p,.subpage-copy p{margin:24px 0 30px;color:#f1e1c8;font:23px 'Cormorant Garamond',Georgia,serif}
+.home-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.home-enter{display:inline-flex;align-items:center;gap:28px;padding:16px 21px;text-decoration:none}
+.home-caption{position:absolute;left:5vw;bottom:24px;color:#e2c18c;font-size:8px;letter-spacing:.2em}
+.subpage-copy{width:min(540px,45vw)}
+.subpage-copy .gold-button{display:inline-block;margin-top:10px;text-decoration:none}
+@media(max-width:700px){
+  .room-plaque{min-height:70px;padding:27px 4px 7px;border-radius:45px 45px 3px 3px}
+  .room-plaque::before{bottom:30%}
+  .own-plaque{min-height:78px;padding-top:32px}
+  .scene-room .rotunda-bg{background-position:62% center}
+  .object-hotspots{margin:0 5vw 70px;height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+  .object-hotspot{position:relative;inset:auto;justify-content:flex-start;min-height:40px}
+  .home-image,.subpage-image{position:fixed;background-position:60% center}
+  .home-shade,.subpage-shade{position:fixed;background:linear-gradient(180deg,#020710b8,#03091455 38%,#030914e8)}
+  .home-header,.subpage-header{height:65px;padding:0 4vw}
+  .home-small-link{font-size:7px}
+  .home-copy,.subpage-copy{position:relative;left:auto;top:auto;transform:none;width:auto;margin:22vh 7vw 100px}
+  .home-copy h1,.subpage-copy h1{font-size:clamp(48px,13vw,68px)}
+  .home-copy p,.subpage-copy p{font-size:19px}
+  .home-caption{bottom:18px;left:7vw}
+}
+
+.scene-archive .rotunda-vignette{background:linear-gradient(90deg,#020711ee 0%,#020711c2 34%,#02071155 68%,#02071122 100%),linear-gradient(0deg,#02060cbb,transparent 36%)}
+
+
+/* One persistent audio control and ambience engine shared by every route. */
+.global-sound-toggle{
+  position:fixed;z-index:1000;right:22px;top:88px;display:flex;align-items:center;gap:8px;
+  padding:9px 12px;border:1px solid #d9b57988;border-radius:999px;
+  background:rgba(7,13,21,.82);backdrop-filter:blur(10px);color:#f3d39b;
+  font:600 9px/1 Arial,sans-serif;letter-spacing:.11em;cursor:pointer;
+  box-shadow:0 5px 24px #0008;transition:background .2s,border-color .2s,transform .2s
+}
+.global-sound-toggle span{font-size:15px;line-height:1}
+.global-sound-toggle:hover{background:#392719e8;border-color:#f1ce91;transform:translateY(-1px)}
+.global-sound-toggle:focus-visible{outline:2px solid #f1ce91;outline-offset:3px}
+@media(max-width:700px){.global-sound-toggle{top:76px;right:12px;padding:8px 10px}}
